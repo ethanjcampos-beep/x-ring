@@ -26,26 +26,23 @@ chmod +x "$ROOT/scripts/"*.sh
 
 echo "== cron"
 hermes -p "$P" cron create "30 8 * * *" \
-  --name "daily-queue" --deliver telegram "Read ~/x-ring/bank.txt and ~/x-ring/accounts.json. Enqueue today's posts with ~/x-ring/feed.py (per-account 1, new accounts 1). Reply with a count per account and anything skipped." >/dev/null
+  --name "daily-queue" --deliver local "Read ~/x-ring/bank.txt and ~/x-ring/accounts.json. Enqueue today's posts with ~/x-ring/feed.py (per-account 1, new accounts 1). Reply with a count per account and anything skipped." >/dev/null
 
 mkdir -p "$PROFILE_DIR/scripts"
 printf '#!/bin/bash\nexec %s/scripts/health.sh\n' "$ROOT" > "$PROFILE_DIR/scripts/ring-health.sh"
 chmod +x "$PROFILE_DIR/scripts/ring-health.sh"
 hermes -p "$P" cron create "0 */3 * * *" \
-  --name "ring-health" --script ring-health.sh --no-agent --deliver telegram >/dev/null
+  --name "ring-health" --script ring-health.sh --no-agent --deliver local >/dev/null
 
 hermes -p "$P" cron create "0 21 * * *" \
-  --name "daily-report" --deliver telegram \
+  --name "daily-report" --deliver local \
   "Report today: posts done/failed per account from ~/x-ring/state.db, ring actions, and any account that failed twice or more. Keep it to 8 lines." >/dev/null
 
 hermes -p "$P" cron list || true
 
 echo
-echo "== telegram wiring (needs a bot from @BotFather on your phone)"
-echo "   1. create bot, copy token"
-echo "   2. hermes -p $P config set platforms.telegram.enabled true"
-echo "   3. hermes -p $P config set platforms.telegram.bot_token '<token>'"
-echo "   4. hermes -p $P gateway install && hermes -p $P gateway start"
+echo "== delivery is local: cron output lands in the profile chat, read over SSH."
+echo "   Optional phone access: bot from @BotFather -> hermes -p $P setup (Telegram)"
 echo
 echo "== worker"
 launchctl print gui/$(id -u)/com.ethan.xring.worker >/dev/null 2>&1 \
