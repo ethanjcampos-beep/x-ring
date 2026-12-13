@@ -3,6 +3,7 @@
 # Creates a dedicated Hermes profile that operates the ring, plus its skill,
 # SOUL and cron jobs. Does not touch the default profile.
 set -euo pipefail
+export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
 P=xring
@@ -25,11 +26,13 @@ chmod +x "$ROOT/scripts/"*.sh
 
 echo "== cron"
 hermes -p "$P" cron create "30 8 * * *" \
-  --name "daily-queue" --deliver telegram \
-  "Read ~/x-ring/bank.txt and ~/x-ring/accounts.json. Enqueue today's posts with ~/x-ring/feed.py (per-account 1, new accounts 1). Reply with a count per account and anything skipped." >/dev/null
+  --name "daily-queue" --deliver telegram "Read ~/x-ring/bank.txt and ~/x-ring/accounts.json. Enqueue today's posts with ~/x-ring/feed.py (per-account 1, new accounts 1). Reply with a count per account and anything skipped." >/dev/null
 
+mkdir -p "$PROFILE_DIR/scripts"
+printf '#!/bin/bash\nexec %s/scripts/health.sh\n' "$ROOT" > "$PROFILE_DIR/scripts/ring-health.sh"
+chmod +x "$PROFILE_DIR/scripts/ring-health.sh"
 hermes -p "$P" cron create "0 */3 * * *" \
-  --name "ring-health" --script "$ROOT/scripts/health.sh" --no-agent --deliver telegram >/dev/null
+  --name "ring-health" --script ring-health.sh --no-agent --deliver telegram >/dev/null
 
 hermes -p "$P" cron create "0 21 * * *" \
   --name "daily-report" --deliver telegram \

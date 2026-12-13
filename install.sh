@@ -5,8 +5,10 @@ cd "$(dirname "$0")"
 ROOT="$(pwd)"
 
 echo "== python + venv"
-command -v python3 >/dev/null || { echo "need python3 (Xcode CLT: xcode-select --install)"; exit 1; }
-[ -d .venv ] || python3 -m venv .venv
+# Apple's 3.9 is the safe floor: Homebrew 3.15 fails to build greenlet wheels.
+PY=/usr/bin/python3
+[ -x "$PY" ] || PY=$(command -v python3)
+$PY -m venv .venv 2>/dev/null || { echo "need python3 (Xcode CLT: xcode-select --install)"; exit 1; }
 ./.venv/bin/pip -q install --upgrade pip
 ./.venv/bin/pip -q install -r requirements.txt
 
