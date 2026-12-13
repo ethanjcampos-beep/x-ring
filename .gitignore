@@ -7,3 +7,5 @@ inbox_done/
 __pycache__/
 .DS_Store
 sample.jpg
+creds.json
+creds.example.json
