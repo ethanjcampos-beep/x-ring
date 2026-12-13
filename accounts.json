@@ -1,0 +1,24 @@
+{
+  "accounts": [
+    { "handle": "acct01", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct02", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct03", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct04", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct05", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct06", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct07", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct08", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct09", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct10", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct11", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct12", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct13", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct14", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct15", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct16", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct17", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct18", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct19", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" },
+    { "handle": "acct20", "weight": 1.0, "daily_cap": 2, "ring_max": 8, "state": "new" }
+  ]
+}

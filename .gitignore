@@ -1,0 +1,9 @@
+.venv/
+profiles/
+state.db*
+inbox/*
+inbox_done/
+*.log
+__pycache__/
+.DS_Store
+sample.jpg
